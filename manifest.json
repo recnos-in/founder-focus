@@ -3,8 +3,13 @@
   "name": "Founder Focus — Scroll Guard",
   "version": "1.0.0",
   "description": "Blocks feed-scroll surfaces and low-depth content during founder focus hours, with a daily budget and a deliberate-access override.",
-  "permissions": ["storage", "alarms", "scripting"],
-  "storage": { "managed_schema": "managed-schema.json" },
+  "permissions": [
+    "storage",
+    "alarms"
+  ],
+  "storage": {
+    "managed_schema": "managed-schema.json"
+  },
   "host_permissions": [
     "*://*.instagram.com/*",
     "*://*.youtube.com/*",
@@ -13,7 +18,10 @@
     "*://*.twitter.com/*",
     "*://*.reddit.com/*"
   ],
-  "background": { "service_worker": "src/background.js", "type": "module" },
+  "background": {
+    "service_worker": "src/background.js",
+    "type": "module"
+  },
   "content_scripts": [
     {
       "matches": [
@@ -25,12 +33,28 @@
         "*://*.twitter.com/*",
         "*://*.reddit.com/*"
       ],
-      "js": ["src/guard.js"],
+      "js": [
+        "src/guard.js"
+      ],
       "run_at": "document_start",
       "all_frames": false
     }
   ],
-  "action": { "default_popup": "src/popup.html", "default_title": "Founder Focus" },
+  "action": {
+    "default_popup": "src/popup.html",
+    "default_title": "Founder Focus",
+    "default_icon": {
+      "16": "assets/icons/icon16.png",
+      "32": "assets/icons/icon32.png",
+      "48": "assets/icons/icon48.png",
+      "128": "assets/icons/icon128.png"
+    }
+  },
   "options_page": "src/popup.html",
-  "icons": {}
+  "icons": {
+    "16": "assets/icons/icon16.png",
+    "32": "assets/icons/icon32.png",
+    "48": "assets/icons/icon48.png",
+    "128": "assets/icons/icon128.png"
+  }
 }
