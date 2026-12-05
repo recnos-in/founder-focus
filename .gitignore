@@ -1,0 +1,20 @@
+# Signing keys — NEVER commit. The extension ID is derived from this key;
+# losing it means you cannot ship an update under the same ID.
+*.pem
+*.p12
+*.key
+
+# Build artifacts (regenerate with policy/install-policy.sh or the pack command)
+dist/*.crx
+dist/*.zip
+
+# macOS
+.DS_Store
+
+# Editor
+.vscode/
+.idea/
+
+# Node
+node_modules/
+npm-debug.log*

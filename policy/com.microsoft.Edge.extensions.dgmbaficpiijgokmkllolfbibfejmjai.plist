@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Managed storage for Founder Focus (Edge). Same keys as the Chrome profile;
+  Edge reads its extension policy from its own domain namespace.
+
+    domain  com.microsoft.Edge.extensions.dgmbaficpiijgokmkllolfbibfejmjai
+-->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>hardMode</key>
+  <true/>
+  <key>lockedSettings</key>
+  <array>
+    <string>hardMode</string>
+    <string>enabled</string>
+    <string>allowOverride</string>
+    <string>alwaysBlockFeeds</string>
+  </array>
+  <key>allowOverride</key>
+  <false/>
+  <key>enabled</key>
+  <true/>
+  <key>alwaysBlockFeeds</key>
+  <true/>
+  <key>dailyBudgetMinutes</key>
+  <integer>15</integer>
+  <key>focusWindows</key>
+  <array>
+    <string>12:00-14:00</string>
+    <string>15:30-18:00</string>
+  </array>
+</dict>
+</plist>

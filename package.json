@@ -1,0 +1,10 @@
+{
+  "name": "founder-focus",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Browser extension that blocks low-depth feed scrolling during founder focus hours.",
+  "scripts": {
+    "test": "node --test test/rules.test.js"
+  }
+}

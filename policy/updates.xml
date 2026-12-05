@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Chrome extension update manifest. Served by serve-crx.sh at
+  http://127.0.0.1:8787/updates.xml and referenced by the policy.
+  Bump `version` here and in manifest.json together, then re-sign the CRX
+  with the SAME founder-focus.pem so the extension ID stays stable.
+-->
+<gupdate xmlns="http://www.google.com/update2/response" protocol="2.0">
+  <app appid="dgmbaficpiijgokmkllolfbibfejmjai">
+    <updatecheck codebase="http://127.0.0.1:8787/founder-focus.crx" version="1.0.0" />
+  </app>
+</gupdate>

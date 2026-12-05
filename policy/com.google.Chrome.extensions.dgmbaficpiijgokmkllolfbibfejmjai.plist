@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Managed storage for Founder Focus (Chrome).
+
+  Delivers extension settings via chrome.storage.managed. Any key listed in
+  lockedSettings is enforced: the popup shows it disabled and saveSettings
+  refuses to overwrite it.
+
+  On macOS this is a SEPARATE configuration profile from the browser policy:
+    domain  com.google.Chrome.extensions.dgmbaficpiijgokmkllolfbibfejmjai
+    install /Library/Managed Preferences/com.google.Chrome.extensions.dgmbaficpiijgokmkllolfbibfejmjai.plist
+
+  Verify at chrome://policy -> under the extension ID, look for "Policy for
+  extensions" values with no validation errors.
+-->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <!-- Hard constraint: no override button, and the worker rejects override
+       requests even if one reaches it. -->
+  <key>hardMode</key>
+  <true/>
+
+  <!-- Settings policy enforces. Listed here = cannot be changed in the popup. -->
+  <key>lockedSettings</key>
+  <array>
+    <string>hardMode</string>
+    <string>enabled</string>
+    <string>allowOverride</string>
+    <string>alwaysBlockFeeds</string>
+  </array>
+
+  <!-- Defaults policy supplies. Used only when the user has not chosen a value. -->
+  <key>allowOverride</key>
+  <false/>
+  <key>enabled</key>
+  <true/>
+  <key>alwaysBlockFeeds</key>
+  <true/>
+  <key>dailyBudgetMinutes</key>
+  <integer>15</integer>
+  <key>focusWindows</key>
+  <array>
+    <string>12:00-14:00</string>
+    <string>15:30-18:00</string>
+  </array>
+</dict>
+</plist>

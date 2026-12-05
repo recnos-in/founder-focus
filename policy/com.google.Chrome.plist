@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Chrome / Edge enterprise policy for Founder Focus (Scroll Guard).
+
+  ExtensionInstallForcelist installs the extension and prevents the user from
+  disabling or removing it. macOS does not accept a local file:// .crx path for
+  this policy, so update_url points at a local HTTPS/HTTP server serving
+  updates.xml (see serve-crx.sh). The update_url from the policy is used for the
+  initial install only; later updates come from update_url in the manifest.
+
+  Install locations (system-wide, all users):
+    /Library/Managed Preferences/com.google.Chrome.plist     -> Chrome
+    /Library/Managed Preferences/com.microsoft.Edge.plist    -> Edge
+
+  Verify in the browser at chrome://policy or edge://policy (reload policies).
+-->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>ExtensionInstallForcelist</key>
+  <array>
+    <string>dgmbaficpiijgokmkllolfbibfejmjai;http://127.0.0.1:8787/updates.xml</string>
+  </array>
+  <key>ExtensionSettings</key>
+  <dict>
+    <key>dgmbaficpiijgokmkllolfbibfejmjai</key>
+    <dict>
+      <key>installation_mode</key>
+      <string>force_installed</string>
+      <key>update_url</key>
+      <string>http://127.0.0.1:8787/updates.xml</string>
+      <key>toolbar_pin</key>
+      <string>force_pinned</string>
+    </dict>
+  </dict>
+</dict>
+</plist>

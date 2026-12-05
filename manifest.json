@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "Founder Focus — Scroll Guard",
+  "version": "1.0.0",
+  "description": "Blocks feed-scroll surfaces and low-depth content during founder focus hours, with a daily budget and a deliberate-access override.",
+  "permissions": ["storage", "alarms", "scripting"],
+  "storage": { "managed_schema": "managed-schema.json" },
+  "host_permissions": [
+    "*://*.instagram.com/*",
+    "*://*.youtube.com/*",
+    "*://*.facebook.com/*",
+    "*://*.x.com/*",
+    "*://*.twitter.com/*",
+    "*://*.reddit.com/*"
+  ],
+  "background": { "service_worker": "src/background.js", "type": "module" },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.instagram.com/*",
+        "*://*.youtube.com/*",
+        "*://*.m.youtube.com/*",
+        "*://*.facebook.com/*",
+        "*://*.x.com/*",
+        "*://*.twitter.com/*",
+        "*://*.reddit.com/*"
+      ],
+      "js": ["src/guard.js"],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ],
+  "action": { "default_popup": "src/popup.html", "default_title": "Founder Focus" },
+  "options_page": "src/popup.html",
+  "icons": {}
+}
